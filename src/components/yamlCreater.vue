@@ -1,20 +1,68 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { PRESETS, MORE_PRESETS, useCompose } from '../composables/useCompose'
 import PresetBrowser from './presetBrowser.vue'
 
 const { services, duplicatePorts, addService, removeService } = useCompose()
 
-// Custom plus 4 random presets, picked fresh on every page load
+// Custom plus up to 4 random presets, picked fresh on every page load.
+// If they'd push "Browse more" onto a second line, different ones are picked.
 const pool = [
   ...Object.entries(PRESETS).filter(([key]) => key !== 'custom'),
   ...Object.entries(MORE_PRESETS),
 ]
-for (let i = pool.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1))
-  ;[pool[i], pool[j]] = [pool[j], pool[i]]
+function shuffled(list) {
+  const a = [...list]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
 }
-const presetEntries = [['custom', PRESETS.custom], ...pool.slice(0, 4)]
+const byLabelLength = [...pool].sort((a, b) => a[1].label.length - b[1].label.length)
+
+const picks = ref(shuffled(pool).slice(0, 4))
+const presetEntries = computed(() => [['custom', PRESETS.custom], ...picks.value])
+const presetRow = ref(null)
+
+function rowWraps() {
+  const kids = presetRow.value ? [...presetRow.value.children] : []
+  if (kids.length < 2) return false
+  const top = kids[0].offsetTop
+  return kids.some((k) => k.offsetTop > top + 2)
+}
+
+let fitting = false
+async function fitRow() {
+  if (fitting) return
+  fitting = true
+  await nextTick()
+  if (rowWraps()) {
+    let fitted = false
+    for (let count = 4; count >= 0 && !fitted; count--) {
+      for (let attempt = 0; attempt < 20 && !fitted; attempt++) {
+        picks.value = shuffled(pool).slice(0, count)
+        await nextTick()
+        fitted = !rowWraps()
+      }
+      if (!fitted) {
+        picks.value = byLabelLength.slice(0, count)
+        await nextTick()
+        fitted = !rowWraps()
+      }
+    }
+  }
+  fitting = false
+}
+
+let resizeObserver
+onMounted(() => {
+  fitRow()
+  resizeObserver = new ResizeObserver(() => fitRow())
+  if (presetRow.value) resizeObserver.observe(presetRow.value.parentElement)
+})
+onBeforeUnmount(() => resizeObserver?.disconnect())
+
 const browseOpen = ref(false)
 
 const CUSTOM_STYLE = 'bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold shadow-sm shadow-sky-500/20'
@@ -40,19 +88,19 @@ function toggleDepend(svc, otherId) {
           Add a preset or custom container to build your Compose file
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div ref="presetRow" class="flex flex-wrap items-center gap-1.5">
         <button
           v-for="[key, preset] in presetEntries"
           :key="key"
           @click="addService(key)"
           :class="key === 'custom' ? CUSTOM_STYLE : PRESET_STYLE"
-          class="text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+          class="text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap"
         >
           + {{ preset.label }}
         </button>
         <button
           @click="browseOpen = true"
-          class="bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+          class="bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap"
         >
           Browse more…
         </button>
