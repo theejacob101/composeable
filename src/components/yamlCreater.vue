@@ -1,9 +1,12 @@
 <script setup>
+import { ref } from 'vue'
 import { PRESETS, useCompose } from '../composables/useCompose'
+import PresetBrowser from './presetBrowser.vue'
 
 const { services, duplicatePorts, addService, removeService } = useCompose()
 
 const presetEntries = Object.entries(PRESETS)
+const browseOpen = ref(false)
 
 const PRESET_STYLES = {
   custom:
@@ -47,6 +50,12 @@ function toggleDepend(svc, otherId) {
           class="text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
         >
           + {{ preset.label }}
+        </button>
+        <button
+          @click="browseOpen = true"
+          class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-medium px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+        >
+          Browse more…
         </button>
       </div>
     </div>
@@ -230,5 +239,6 @@ function toggleDepend(svc, otherId) {
         </div>
       </div>
     </div>
+    <PresetBrowser v-model:open="browseOpen" @select="addService" />
   </div>
 </template>
