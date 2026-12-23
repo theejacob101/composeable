@@ -1,25 +1,24 @@
 <script setup>
 import { ref } from 'vue'
-import { PRESETS, useCompose } from '../composables/useCompose'
+import { PRESETS, MORE_PRESETS, useCompose } from '../composables/useCompose'
 import PresetBrowser from './presetBrowser.vue'
 
 const { services, duplicatePorts, addService, removeService } = useCompose()
 
-const presetEntries = Object.entries(PRESETS)
+// Custom plus 4 random presets, picked fresh on every page load
+const pool = [
+  ...Object.entries(PRESETS).filter(([key]) => key !== 'custom'),
+  ...Object.entries(MORE_PRESETS),
+]
+for (let i = pool.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1))
+  ;[pool[i], pool[j]] = [pool[j], pool[i]]
+}
+const presetEntries = [['custom', PRESETS.custom], ...pool.slice(0, 4)]
 const browseOpen = ref(false)
 
-const PRESET_STYLES = {
-  custom:
-    'bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold shadow-sm shadow-sky-500/20',
-  nginx:
-    'bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-medium',
-  postgres:
-    'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-300 font-medium',
-  redis:
-    'bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-medium',
-  mysql:
-    'bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 font-medium',
-}
+const CUSTOM_STYLE = 'bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold shadow-sm shadow-sky-500/20'
+const PRESET_STYLE = 'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-medium'
 
 function toggleDepend(svc, otherId) {
   if (svc.dependsOn.includes(otherId)) {
@@ -46,14 +45,14 @@ function toggleDepend(svc, otherId) {
           v-for="[key, preset] in presetEntries"
           :key="key"
           @click="addService(key)"
-          :class="PRESET_STYLES[key] || PRESET_STYLES.custom"
+          :class="key === 'custom' ? CUSTOM_STYLE : PRESET_STYLE"
           class="text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
         >
           + {{ preset.label }}
         </button>
         <button
           @click="browseOpen = true"
-          class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-medium px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+          class="bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer"
         >
           Browse more…
         </button>
@@ -117,6 +116,15 @@ function toggleDepend(svc, otherId) {
           Remove
         </button>
       </div>
+
+      <label class="flex flex-col gap-1">
+        <span class="text-xs text-zinc-400">Command (optional)</span>
+        <input
+          v-model="svc.command"
+          placeholder="e.g. tunnel --no-autoupdate run"
+          class="bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
+        />
+      </label>
 
       <!-- Ports -->
       <div class="flex flex-col gap-2">

@@ -94,7 +94,9 @@ export const MORE_PRESETS = {
     name: 'adminer',
     image: 'adminer:latest',
     restart: 'unless-stopped',
-    ports: [{ host: '8081', container: '8080' }],
+    ports: [
+      { host: '8080', container: '8080' },
+    ],
     environment: [],
     volumes: [],
   },
@@ -141,7 +143,9 @@ export const MORE_PRESETS = {
     name: 'apache',
     image: 'httpd:2.4-alpine',
     restart: 'unless-stopped',
-    ports: [{ host: '8082', container: '80' }],
+    ports: [
+      { host: '8080', container: '80' },
+    ],
     environment: [],
     volumes: [{ host: './htdocs', container: '/usr/local/apache2/htdocs' }],
   },
@@ -205,7 +209,9 @@ export const MORE_PRESETS = {
     name: 'wordpress',
     image: 'wordpress:latest',
     restart: 'unless-stopped',
-    ports: [{ host: '8000', container: '80' }],
+    ports: [
+      { host: '8080', container: '80' },
+    ],
     environment: [
       { key: 'WORDPRESS_DB_HOST', value: 'mysql' },
       { key: 'WORDPRESS_DB_USER', value: 'wordpress' },
@@ -235,21 +241,21 @@ export const MORE_PRESETS = {
     name: 'fabricator',
     image: 'ghcr.io/philderks/fabricator:latest',
     restart: 'unless-stopped',
-    ports: [{ host: '127.0.0.0:5000', container: '5000' }],
+    ports: [{ host: '127.0.0.1:5000', container: '5000' }],
     environment: [
       { key: 'FLASK_ENV', value: 'production' },
       { key: 'PLAYIT_ENABLED', value: 'true' },
-      { key: 'mem-limit', value: '6g' },
     ],
     volumes: [
       { host: './fabricator', container: '/data' },
-      { host: './fabricator/servers', container: '/servers' },
     ],
   },
   dozzle: {
     label: 'Dozzle', category: 'Monitoring', description: 'Live Docker log viewer',
     name: 'dozzle', image: 'amir20/dozzle:latest', restart: 'unless-stopped',
-    ports: [{ host: '8083', container: '8080' }],
+    ports: [
+      { host: '8080', container: '8080' },
+    ],
     environment: [],
     volumes: [
       { host: '/var/run/docker.sock', container: '/var/run/docker.sock' },
@@ -259,8 +265,10 @@ export const MORE_PRESETS = {
   homepage: {
     label: 'Homepage', category: 'Tools', description: 'Dashboard for your services',
     name: 'homepage', image: 'ghcr.io/gethomepage/homepage:latest', restart: 'unless-stopped',
-    ports: [{ host: '3002', container: '3000' }],
-    environment: [{ key: 'HOMEPAGE_ALLOWED_HOSTS', value: 'localhost:3002' }],
+    ports: [
+      { host: '3000', container: '3000' },
+    ],
+    environment: [{ key: 'HOMEPAGE_ALLOWED_HOSTS', value: 'localhost:3000' }],
     volumes: [
       { host: './homepage/config', container: '/app/config' },
       { host: '/var/run/docker.sock', container: '/var/run/docker.sock' },
@@ -279,13 +287,16 @@ export const MORE_PRESETS = {
   speedtest: {
     label: 'Speedtest Tracker', category: 'Monitoring', description: 'Tracks internet speed over time',
     name: 'speedtest', image: 'lscr.io/linuxserver/speedtest-tracker:latest', restart: 'unless-stopped',
-    ports: [{ host: '8084', container: '80' }, { host: '8443', container: '443' }],
+    ports: [
+      { host: '8080', container: '80' },
+      { host: '8443', container: '443' },
+    ],
     environment: [
       { key: 'PUID', value: '1000' },
       { key: 'PGID', value: '1000' },
       { key: 'TZ', value: 'America/New_York' },
       { key: 'APP_KEY', value: '' },
-      { key: 'APP_URL', value: 'http://localhost:8084' },
+      { key: 'APP_URL', value: 'http://localhost:8080' },
       { key: 'DB_CONNECTION', value: 'sqlite' },
     ],
     volumes: [{ host: './speedtest', container: '/config' }],
@@ -296,8 +307,8 @@ export const MORE_PRESETS = {
     ports: [
       { host: '53', container: '53/tcp' },
       { host: '53', container: '53/udp' },
-      { host: '8053', container: '80' },
-      { host: '8446', container: '443' },
+      { host: '80', container: '80' },
+      { host: '443', container: '443' },
     ],
     environment: [
       { key: 'TZ', value: 'America/New_York' },
@@ -393,8 +404,9 @@ export const MORE_PRESETS = {
     volumes: [{ host: './homeassistant', container: '/config' }],
   },
   immich: {
-    label: 'Immich', category: 'Media', description: 'Photo backup (add Immich ML, Immich DB and Valkey too)',
+    label: 'Immich', category: 'Media', description: 'Photo backup (adds its ML, database and Valkey containers)',
     name: 'immich', image: 'ghcr.io/immich-app/immich-server:release', restart: 'unless-stopped',
+    includes: ['immichml', 'immichdb', 'valkey'],
     ports: [{ host: '2283', container: '2283' }],
     environment: [
       { key: 'DB_HOSTNAME', value: 'immich-db' },
@@ -409,25 +421,6 @@ export const MORE_PRESETS = {
       { host: './immich/cache', container: '/cache' },
     ],
   },
-  immichml: {
-    label: 'Immich ML', category: 'Media', description: 'Immich machine learning (face/object search)',
-    name: 'immich-ml', image: 'ghcr.io/immich-app/immich-machine-learning:release', restart: 'unless-stopped',
-    ports: [],
-    environment: [],
-    volumes: [{ host: './immich/model-cache', container: '/cache' }],
-  },
-  immichdb: {
-    label: 'Immich DB', category: 'Databases', description: 'Postgres with vector search for Immich',
-    name: 'immich-db', image: 'ghcr.io/immich-app/postgres:19-vectorchord1.5.0', restart: 'unless-stopped',
-    ports: [],
-    environment: [
-      { key: 'POSTGRES_USER', value: 'postgres' },
-      { key: 'POSTGRES_PASSWORD', value: 'changeme' },
-      { key: 'POSTGRES_DB', value: 'immich' },
-      { key: 'POSTGRES_INITDB_ARGS', value: '--data-checksums' },
-    ],
-    volumes: [{ host: './immich/postgres', container: '/var/lib/postgresql/data' }],
-  },
   valkey: {
     label: 'Valkey', category: 'Databases', description: 'Redis-compatible cache (Immich, Paperless)',
     name: 'valkey', image: 'valkey/valkey:9-alpine', restart: 'unless-stopped',
@@ -438,20 +431,23 @@ export const MORE_PRESETS = {
   vaultwarden: {
     label: 'Vaultwarden', category: 'Security', description: 'Self-hosted Bitwarden password manager',
     name: 'vaultwarden', image: 'vaultwarden/server:latest', restart: 'unless-stopped',
-    ports: [{ host: '8222', container: '80' }],
-    environment: [{ key: 'DOMAIN', value: 'http://localhost:8222' }],
+    ports: [
+      { host: '8000', container: '80' },
+    ],
+    environment: [{ key: 'DOMAIN', value: 'http://localhost:8000' }],
     volumes: [{ host: './vaultwarden', container: '/data' }],
   },
   watchtower: {
-    label: 'Watchtower', category: 'Tools', description: 'Auto-updates containers (unmaintained)',
-    name: 'watchtower', image: 'containrrr/watchtower:latest', restart: 'unless-stopped',
+    label: 'Watchtower', category: 'Tools', description: 'Auto-updates your containers',
+    name: 'watchtower', image: 'nickfedor/watchtower:latest', restart: 'unless-stopped',
     ports: [],
     environment: [],
     volumes: [{ host: '/var/run/docker.sock', container: '/var/run/docker.sock' }],
   },
   cloudflared: {
-    label: 'Cloudflare Tunnel', category: 'Networking', description: 'Expose services via Cloudflare (needs command)',
+    label: 'Cloudflare Tunnel', category: 'Networking', description: 'Expose services through a Cloudflare Tunnel',
     name: 'cloudflared', image: 'cloudflare/cloudflared:latest', restart: 'unless-stopped',
+    command: 'tunnel --no-autoupdate run',
     ports: [],
     environment: [{ key: 'TUNNEL_TOKEN', value: 'changeme' }],
     volumes: [],
@@ -459,7 +455,9 @@ export const MORE_PRESETS = {
   pairdrop: {
     label: 'PairDrop (Snapdrop)', category: 'Communication', description: 'Local file sharing in the browser',
     name: 'pairdrop', image: 'lscr.io/linuxserver/pairdrop:latest', restart: 'unless-stopped',
-    ports: [{ host: '3003', container: '3000' }],
+    ports: [
+      { host: '3000', container: '3000' },
+    ],
     environment: [
       { key: 'PUID', value: '1000' },
       { key: 'PGID', value: '1000' },
@@ -483,7 +481,7 @@ export const MORE_PRESETS = {
     label: 'qBittorrent', category: 'Downloads', description: 'Torrent download client',
     name: 'qbittorrent', image: 'lscr.io/linuxserver/qbittorrent:latest', restart: 'unless-stopped',
     ports: [
-      { host: '8085', container: '8080' },
+      { host: '8080', container: '8080' },
       { host: '6881', container: '6881' },
       { host: '6881', container: '6881/udp' },
     ],
@@ -547,14 +545,19 @@ export const MORE_PRESETS = {
   nextcloud: {
     label: 'Nextcloud', category: 'Files', description: 'Self-hosted file sync and share',
     name: 'nextcloud', image: 'nextcloud:latest', restart: 'unless-stopped',
-    ports: [{ host: '8086', container: '80' }],
+    ports: [
+      { host: '8080', container: '80' },
+    ],
     environment: [],
     volumes: [{ host: './nextcloud', container: '/var/www/html' }],
   },
   gitea: {
     label: 'Gitea', category: 'Tools', description: 'Self-hosted Git service',
     name: 'gitea', image: 'docker.gitea.com/gitea:latest', restart: 'unless-stopped',
-    ports: [{ host: '3004', container: '3000' }, { host: '222', container: '22' }],
+    ports: [
+      { host: '3000', container: '3000' },
+      { host: '222', container: '22' },
+    ],
     environment: [
       { key: 'USER_UID', value: '1000' },
       { key: 'USER_GID', value: '1000' },
@@ -564,7 +567,9 @@ export const MORE_PRESETS = {
   paperless: {
     label: 'Paperless-ngx', category: 'Files', description: 'Document archive (add Valkey too)',
     name: 'paperless', image: 'ghcr.io/paperless-ngx/paperless-ngx:latest', restart: 'unless-stopped',
-    ports: [{ host: '8001', container: '8000' }],
+    ports: [
+      { host: '8000', container: '8000' },
+    ],
     environment: [
       { key: 'PAPERLESS_REDIS', value: 'redis://valkey:6379' },
       { key: 'PAPERLESS_DBENGINE', value: 'sqlite' },
@@ -596,9 +601,9 @@ export const MORE_PRESETS = {
     label: 'Nginx Proxy Manager', category: 'Networking', description: 'Reverse proxy with a web UI',
     name: 'nginx-proxy-manager', image: 'jc21/nginx-proxy-manager:latest', restart: 'unless-stopped',
     ports: [
-      { host: '8087', container: '80' },
+      { host: '80', container: '80' },
       { host: '81', container: '81' },
-      { host: '8444', container: '443' },
+      { host: '443', container: '443' },
     ],
     environment: [{ key: 'TZ', value: 'America/New_York' }],
     volumes: [
@@ -609,7 +614,10 @@ export const MORE_PRESETS = {
   traefik: {
     label: 'Traefik', category: 'Networking', description: 'Reverse proxy with auto service discovery',
     name: 'traefik', image: 'traefik:v3', restart: 'unless-stopped',
-    ports: [{ host: '8088', container: '80' }, { host: '8090', container: '8080' }],
+    ports: [
+      { host: '80', container: '80' },
+      { host: '8080', container: '8080' },
+    ],
     environment: [],
     volumes: [
       { host: './traefik/traefik.yml', container: '/etc/traefik/traefik.yml' },
@@ -622,7 +630,7 @@ export const MORE_PRESETS = {
     ports: [
       { host: '53', container: '53/tcp' },
       { host: '53', container: '53/udp' },
-      { host: '3006', container: '3000/tcp' },
+      { host: '3000', container: '3000/tcp' },
     ],
     environment: [],
     volumes: [
@@ -633,7 +641,9 @@ export const MORE_PRESETS = {
   freshrss: {
     label: 'FreshRSS', category: 'Apps', description: 'RSS feed reader',
     name: 'freshrss', image: 'freshrss/freshrss:latest', restart: 'unless-stopped',
-    ports: [{ host: '8089', container: '80' }],
+    ports: [
+      { host: '8080', container: '80' },
+    ],
     environment: [
       { key: 'TZ', value: 'America/New_York' },
       { key: 'CRON_MIN', value: '2,32' },
@@ -643,7 +653,9 @@ export const MORE_PRESETS = {
   codeserver: {
     label: 'Code-server', category: 'Tools', description: 'VS Code in the browser',
     name: 'code-server', image: 'lscr.io/linuxserver/code-server:latest', restart: 'unless-stopped',
-    ports: [{ host: '8445', container: '8443' }],
+    ports: [
+      { host: '8443', container: '8443' },
+    ],
     environment: [
       { key: 'PUID', value: '1000' },
       { key: 'PGID', value: '1000' },
@@ -685,12 +697,37 @@ export const MORE_PRESETS = {
   openwebui: {
     label: 'Open WebUI', category: 'AI', description: 'Chat UI for Ollama and other models',
     name: 'open-webui', image: 'ghcr.io/open-webui/open-webui:main', restart: 'unless-stopped',
-    ports: [{ host: '3005', container: '8080' }],
+    ports: [
+      { host: '3000', container: '8080' },
+    ],
     environment: [
       { key: 'WEBUI_SECRET_KEY', value: 'changeme' },
       { key: 'OLLAMA_BASE_URL', value: 'http://ollama:11434' },
     ],
     volumes: [{ host: './open-webui', container: '/app/backend/data' }],
+  },
+}
+
+// Helper containers added by bundles; not shown in the Browse menu
+export const HIDDEN_PRESETS = {
+  immichml: {
+    label: 'Immich ML', category: 'Media', description: 'Immich machine learning (face/object search)',
+    name: 'immich-ml', image: 'ghcr.io/immich-app/immich-machine-learning:release', restart: 'unless-stopped',
+    ports: [],
+    environment: [],
+    volumes: [{ host: './immich/model-cache', container: '/cache' }],
+  },
+  immichdb: {
+    label: 'Immich DB', category: 'Databases', description: 'Postgres with vector search for Immich',
+    name: 'immich-db', image: 'ghcr.io/immich-app/postgres:19-vectorchord1.5.0', restart: 'unless-stopped',
+    ports: [],
+    environment: [
+      { key: 'POSTGRES_USER', value: 'postgres' },
+      { key: 'POSTGRES_PASSWORD', value: 'changeme' },
+      { key: 'POSTGRES_DB', value: 'immich' },
+      { key: 'POSTGRES_INITDB_ARGS', value: '--data-checksums' },
+    ],
+    volumes: [{ host: './immich/postgres', container: '/var/lib/postgresql/data' }],
   },
 }
 
@@ -703,6 +740,7 @@ const services = ref([
     ports: [{ host: '8080', container: '80' }],
     environment: [{ key: 'NGINX_HOST', value: 'localhost' }],
     volumes: [],
+    command: '',
     dependsOn: [],
   },
 ])
@@ -715,18 +753,40 @@ function uniqueName(base) {
   return `${base}-${i}`
 }
 
-function addService(presetKey = 'custom') {
-  const p = PRESETS[presetKey] || MORE_PRESETS[presetKey] || PRESETS.custom
-  services.value.push({
+function findPreset(key) {
+  return PRESETS[key] || MORE_PRESETS[key] || HIDDEN_PRESETS[key]
+}
+
+function createService(p) {
+  const svc = {
     id: crypto.randomUUID(),
     name: uniqueName(p.name),
     image: p.image,
     restart: p.restart,
+    command: p.command || '',
     ports: p.ports.map((x) => ({ ...x })),
     environment: p.environment.map((x) => ({ ...x })),
     volumes: p.volumes.map((x) => ({ ...x })),
     dependsOn: [],
-  })
+  }
+  services.value.push(svc)
+  return services.value[services.value.length - 1]
+}
+
+function addService(presetKey = 'custom') {
+  const p = findPreset(presetKey) || PRESETS.custom
+  const main = createService(p)
+
+  // Bundles (like Immich) add their helper containers and link them up
+  if (p.includes?.length) {
+    const helpers = p.includes.map((key) => [key, createService(findPreset(key))])
+    const nameOf = (key) => helpers.find(([k]) => k === key)?.[1].name
+    for (const env of main.environment) {
+      if (env.key === 'DB_HOSTNAME' && nameOf('immichdb')) env.value = nameOf('immichdb')
+      if (env.key === 'REDIS_HOSTNAME' && nameOf('valkey')) env.value = nameOf('valkey')
+    }
+    main.dependsOn = helpers.filter(([key]) => key !== 'immichml').map(([, s]) => s.id)
+  }
 }
 
 function removeService(id) {
@@ -767,6 +827,7 @@ const yamlOutput = computed(() => {
 
     if (svc.image.trim()) entry.image = svc.image.trim()
     if (svc.restart) entry.restart = svc.restart
+    if (svc.command?.trim()) entry.command = svc.command.trim()
 
     const ports = svc.ports
       .filter((p) => String(p.host).trim() && String(p.container).trim())
