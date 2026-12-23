@@ -11,7 +11,7 @@ const { services } = useCompose()
     <div class="flex items-center gap-3">
       <div>
         <h1 class="text-xl font-bold text-zinc-100">Docker Compose YAML Builder</h1>
-        <p class="text-xs text-zinc-400">Visually configure you Docker Containers.</p>
+        <p class="text-xs text-zinc-400">Visually configure your Docker Containers.</p>
       </div>
     </div>
 

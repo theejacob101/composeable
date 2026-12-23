@@ -10,10 +10,17 @@ const CATEGORY_COLORS = {
   Databases: { text: "text-blue-400", chip: "bg-blue-500/15 border-blue-500/50 text-blue-300", bar: "border-l-blue-500" },
   Tools: { text: "text-violet-400", chip: "bg-violet-500/15 border-violet-500/50 text-violet-300", bar: "border-l-violet-500" },
   "Web servers": { text: "text-emerald-400", chip: "bg-emerald-500/15 border-emerald-500/50 text-emerald-300", bar: "border-l-emerald-500" },
-  Messaging: { text: "text-orange-400", chip: "bg-orange-500/15 border-orange-500/50 text-orange-300", bar: "border-l-orange-500" },
+  Communication: { text: "text-orange-400", chip: "bg-orange-500/15 border-orange-500/50 text-orange-300", bar: "border-l-orange-500" },
   Monitoring: { text: "text-amber-400", chip: "bg-amber-500/15 border-amber-500/50 text-amber-300", bar: "border-l-amber-500" },
   Apps: { text: "text-pink-400", chip: "bg-pink-500/15 border-pink-500/50 text-pink-300", bar: "border-l-pink-500" },
   Games: { text: "text-lime-400", chip: "bg-lime-500/15 border-lime-500/50 text-lime-300", bar: "border-l-lime-500" },
+  Media: { text: "text-rose-400", chip: "bg-rose-500/15 border-rose-500/50 text-rose-300", bar: "border-l-rose-500" },
+  Downloads: { text: "text-cyan-400", chip: "bg-cyan-500/15 border-cyan-500/50 text-cyan-300", bar: "border-l-cyan-500" },
+  Networking: { text: "text-sky-400", chip: "bg-sky-500/15 border-sky-500/50 text-sky-300", bar: "border-l-sky-500" },
+  Files: { text: "text-teal-400", chip: "bg-teal-500/15 border-teal-500/50 text-teal-300", bar: "border-l-teal-500" },
+  Security: { text: "text-red-400", chip: "bg-red-500/15 border-red-500/50 text-red-300", bar: "border-l-red-500" },
+  "Home automation": { text: "text-yellow-400", chip: "bg-yellow-500/15 border-yellow-500/50 text-yellow-300", bar: "border-l-yellow-500" },
+  AI: { text: "text-fuchsia-400", chip: "bg-fuchsia-500/15 border-fuchsia-500/50 text-fuchsia-300", bar: "border-l-fuchsia-500" },
 }
 const colorFor = (c) => CATEGORY_COLORS[c] || { text: "text-zinc-500", chip: "bg-zinc-100 text-zinc-900 border-zinc-100", bar: "border-l-zinc-600" }
 
