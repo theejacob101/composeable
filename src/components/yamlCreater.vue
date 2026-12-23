@@ -5,6 +5,19 @@ const { services, duplicatePorts, addService, removeService } = useCompose()
 
 const presetEntries = Object.entries(PRESETS)
 
+const PRESET_STYLES = {
+  custom:
+    'bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold shadow-sm shadow-sky-500/20',
+  nginx:
+    'bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-medium',
+  postgres:
+    'bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-300 font-medium',
+  redis:
+    'bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-medium',
+  mysql:
+    'bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 font-medium',
+}
+
 function toggleDepend(svc, otherId) {
   if (svc.dependsOn.includes(otherId)) {
     svc.dependsOn = svc.dependsOn.filter((id) => id !== otherId)
@@ -16,23 +29,21 @@ function toggleDepend(svc, otherId) {
 
 <template>
   <div
-    class="m-4 p-4 bg-zinc-900 rounded-xl border-zinc-800 hover:border-zinc-700 duration-200 border-2 flex flex-col gap-4"
+    class="m-4 p-4 bg-zinc-900/90 backdrop-blur rounded-xl border-zinc-800 hover:border-zinc-700 duration-200 border-2 flex flex-col gap-4 shadow-lg shadow-black/20"
   >
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800">
       <div>
-        <h2 class="font-semibold text-base">Services</h2>
-        <p class="text-xs text-zinc-400">Add a preset or custom container to build your Compose file</p>
+        <h2 class="font-semibold text-base text-zinc-100">Services</h2>
+        <p class="text-xs text-zinc-400">
+          Add a preset or custom container to build your Compose file
+        </p>
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
         <button
           v-for="[key, preset] in presetEntries"
           :key="key"
           @click="addService(key)"
-          :class="
-            key === 'custom'
-              ? 'bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold'
-              : 'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-medium'
-          "
+          :class="PRESET_STYLES[key] || PRESET_STYLES.custom"
           class="text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
         >
           + {{ preset.label }}
@@ -55,7 +66,7 @@ function toggleDepend(svc, otherId) {
     <div
       v-for="svc in services"
       :key="svc.id"
-      class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-4 flex flex-col gap-4"
+      class="bg-zinc-950/70 border border-zinc-800 border-l-4 border-l-sky-500/80 rounded-xl p-4 flex flex-col gap-4"
     >
       <div class="flex items-center justify-between gap-3">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
@@ -64,7 +75,7 @@ function toggleDepend(svc, otherId) {
             <input
               v-model="svc.name"
               placeholder="web"
-              class="bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:border-sky-500"
+              class="bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
             />
           </label>
           <label class="flex flex-col gap-1">
@@ -72,14 +83,14 @@ function toggleDepend(svc, otherId) {
             <input
               v-model="svc.image"
               placeholder="nginx:alpine"
-              class="bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:border-sky-500"
+              class="bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
             />
           </label>
           <label class="flex flex-col gap-1">
             <span class="text-xs text-zinc-400">Restart policy</span>
             <select
               v-model="svc.restart"
-              class="bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:border-sky-500"
+              class="bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
             >
               <option value="">none</option>
               <option value="no">no</option>
@@ -104,7 +115,7 @@ function toggleDepend(svc, otherId) {
           <span class="text-xs font-medium text-zinc-400">Ports (host : container)</span>
           <button
             @click="svc.ports.push({ host: '', container: '' })"
-            class="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+            class="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer"
           >
             + Add port
           </button>
@@ -118,13 +129,13 @@ function toggleDepend(svc, otherId) {
                 ? 'border-rose-500'
                 : 'border-zinc-700'
             "
-            class="w-full bg-zinc-800 border rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+            class="w-full bg-zinc-800/90 border rounded-lg px-2.5 py-1 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
           />
-          <span class="text-zinc-400 font-mono">:</span>
+          <span class="text-zinc-500 font-mono">:</span>
           <input
             v-model="port.container"
             placeholder="80"
-            class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+            class="w-full bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
           />
           <button
             @click="svc.ports.splice(idx, 1)"
@@ -141,7 +152,7 @@ function toggleDepend(svc, otherId) {
           <span class="text-xs font-medium text-zinc-400">Environment (KEY = VALUE)</span>
           <button
             @click="svc.environment.push({ key: '', value: '' })"
-            class="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+            class="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer"
           >
             + Add env
           </button>
@@ -150,13 +161,13 @@ function toggleDepend(svc, otherId) {
           <input
             v-model="env.key"
             placeholder="NODE_ENV"
-            class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+            class="w-full bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
           />
-          <span class="text-zinc-400 font-mono">=</span>
+          <span class="text-zinc-500 font-mono">=</span>
           <input
             v-model="env.value"
             placeholder="production"
-            class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+            class="w-full bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
           />
           <button
             @click="svc.environment.splice(idx, 1)"
@@ -173,7 +184,7 @@ function toggleDepend(svc, otherId) {
           <span class="text-xs font-medium text-zinc-400">Volumes (host : container)</span>
           <button
             @click="svc.volumes.push({ host: '', container: '' })"
-            class="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+            class="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer"
           >
             + Add volume
           </button>
@@ -182,13 +193,13 @@ function toggleDepend(svc, otherId) {
           <input
             v-model="vol.host"
             placeholder="./data"
-            class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+            class="w-full bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
           />
-          <span class="text-zinc-400 font-mono">:</span>
+          <span class="text-zinc-500 font-mono">:</span>
           <input
             v-model="vol.container"
             placeholder="/app/data"
-            class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+            class="w-full bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
           />
           <button
             @click="svc.volumes.splice(idx, 1)"
@@ -209,7 +220,7 @@ function toggleDepend(svc, otherId) {
             @click="toggleDepend(svc, other.id)"
             :class="
               svc.dependsOn.includes(other.id)
-                ? 'bg-sky-500/20 border-sky-400 text-sky-300'
+                ? 'bg-violet-500/20 border-violet-400 text-violet-300'
                 : 'bg-zinc-800 border-zinc-700 text-zinc-400 hover:text-zinc-100'
             "
             class="border text-xs font-mono px-2.5 py-1 rounded-lg transition cursor-pointer"

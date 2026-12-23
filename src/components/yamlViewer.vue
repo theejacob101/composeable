@@ -87,30 +87,41 @@ function downloadYaml() {
 
 <template>
   <div
-    class="m-4 p-4 bg-zinc-900 rounded-xl border-zinc-800 hover:border-zinc-700 duration-200 border-2"
+    class="m-4 bg-zinc-900/90 backdrop-blur rounded-xl border-zinc-800 hover:border-zinc-700 duration-200 border-2 overflow-hidden shadow-lg shadow-black/20"
   >
-    <div class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800">
+    <div
+      class="flex items-center justify-between px-4 py-3 border-b border-zinc-800"
+    >
       <div class="flex items-center gap-2">
-        <span class="size-2 rounded-full bg-sky-400"></span>
-        <span class="font-mono text-sm text-zinc-400">docker-compose.yml</span>
+        <span class="size-2.5 rounded-full bg-sky-400 shadow-sm shadow-sky-400/60"></span>
+        <span class="font-mono text-sm text-zinc-200">docker-compose.yml</span>
       </div>
       <div class="flex items-center gap-2">
         <button
           @click="copyYaml"
-          class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium px-3 py-1.5 rounded-lg transition"
+          :class="
+            copied
+              ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+              : 'bg-zinc-800 hover:bg-zinc-700 border-zinc-700 text-zinc-200'
+          "
+          class="border text-xs font-medium px-3 py-1.5 rounded-lg transition cursor-pointer"
         >
           {{ copied ? 'Copied!' : 'Copy' }}
         </button>
         <button
           @click="downloadYaml"
-          class="bg-sky-500 hover:bg-sky-400 text-zinc-950 text-xs font-semibold px-3 py-1.5 rounded-lg transition"
+          class="bg-sky-500 hover:bg-sky-400 text-zinc-950 text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm shadow-sky-500/20 cursor-pointer"
         >
           Download
         </button>
       </div>
     </div>
     <div class="p-4 overflow-x-auto font-mono text-sm leading-6">
-      <div v-for="(tokens, i) in highlightedLines" :key="i" class="flex">
+      <div
+        v-for="(tokens, i) in highlightedLines"
+        :key="i"
+        class="flex hover:bg-zinc-800/40 rounded px-1 -mx-1"
+      >
         <span class="w-8 shrink-0 select-none text-right pr-4 text-zinc-600">
           {{ i + 1 }}
         </span>
