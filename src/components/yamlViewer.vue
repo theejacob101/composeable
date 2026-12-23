@@ -89,21 +89,21 @@ function downloadYaml() {
   <div
     class="m-4 p-4 bg-zinc-900 rounded-xl border-zinc-800 hover:border-zinc-700 duration-200 border-2"
   >
-    <div class="flex items-center justify-between px-4 py-2.5 border-b">
+    <div class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800">
       <div class="flex items-center gap-2">
         <span class="size-2 rounded-full bg-sky-400"></span>
-        <span class="font-mono text-sm text-muted">docker-compose.yml</span>
+        <span class="font-mono text-sm text-zinc-400">docker-compose.yml</span>
       </div>
       <div class="flex items-center gap-2">
         <button
           @click="copyYaml"
-          class="bg-input hover:bg-zinc-700 border border-edge-strong text-xs font-medium px-3 py-1.5 rounded-lg transition"
+          class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium px-3 py-1.5 rounded-lg transition"
         >
           {{ copied ? 'Copied!' : 'Copy' }}
         </button>
         <button
           @click="downloadYaml"
-          class="bg-accent hover:bg-accent-hover text-zinc-950 text-xs font-semibold px-3 py-1.5 rounded-lg transition"
+          class="bg-sky-500 hover:bg-sky-400 text-zinc-950 text-xs font-semibold px-3 py-1.5 rounded-lg transition"
         >
           Download
         </button>
