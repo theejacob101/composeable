@@ -59,6 +59,13 @@ export const PRESETS = {
 }
 
 export const MORE_PRESETS = {
+  composeable: {
+    label: 'Composeable', category: 'Tools', description: 'This app! Visual Docker Compose builder',
+    name: 'composeable', image: 'ghcr.io/theejacob101/composeable:latest', restart: 'unless-stopped',
+    ports: [{ host: '8080', container: '80' }],
+    environment: [],
+    volumes: [],
+  },
   mongo: {
     label: 'MongoDB',
     category: 'Databases',
@@ -734,13 +741,13 @@ export const HIDDEN_PRESETS = {
 const services = ref([
   {
     id: crypto.randomUUID(),
-    name: 'web',
-    image: 'nginx:alpine',
+    name: 'composeable',
+    image: 'ghcr.io/theejacob101/composeable:latest',
     restart: 'unless-stopped',
-    ports: [{ host: '8080', container: '80' }],
-    environment: [{ key: 'NGINX_HOST', value: 'localhost' }],
-    volumes: [],
     command: '',
+    ports: [{ host: '8080', container: '80' }],
+    environment: [],
+    volumes: [],
     dependsOn: [],
   },
 ])
