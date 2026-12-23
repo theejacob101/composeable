@@ -1,0 +1,223 @@
+<script setup>
+import { PRESETS, useCompose } from '../composables/useCompose'
+
+const { services, duplicatePorts, addService, removeService } = useCompose()
+
+const presetEntries = Object.entries(PRESETS)
+
+function toggleDepend(svc, otherId) {
+  if (svc.dependsOn.includes(otherId)) {
+    svc.dependsOn = svc.dependsOn.filter((id) => id !== otherId)
+  } else {
+    svc.dependsOn.push(otherId)
+  }
+}
+</script>
+
+<template>
+  <div
+    class="m-4 p-4 bg-zinc-900 rounded-xl border-zinc-800 hover:border-zinc-700 duration-200 border-2 flex flex-col gap-4"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b">
+      <div>
+        <h2 class="font-semibold text-base">Services</h2>
+        <p class="text-xs text-muted">Add a preset or custom container to build your Compose file</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button
+          v-for="[key, preset] in presetEntries"
+          :key="key"
+          @click="addService(key)"
+          :class="
+            key === 'custom'
+              ? 'bg-accent hover:bg-accent-hover text-zinc-950 font-semibold'
+              : 'bg-input hover:bg-zinc-700 border border-edge-strong text-ink font-medium'
+          "
+          class="text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+        >
+          + {{ preset.label }}
+        </button>
+      </div>
+    </div>
+
+    <div
+      v-if="duplicatePorts.size"
+      class="bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs rounded-lg px-3 py-2"
+    >
+      Duplicate host port{{ duplicatePorts.size > 1 ? 's' : '' }}:
+      <span class="font-mono font-semibold">{{ [...duplicatePorts].join(', ') }}</span>
+    </div>
+
+    <div v-if="!services.length" class="text-center py-8 text-muted text-sm">
+      No services yet — click a preset above to add one.
+    </div>
+
+    <div
+      v-for="svc in services"
+      :key="svc.id"
+      class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-4 flex flex-col gap-4"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs text-muted">Service name</span>
+            <input
+              v-model="svc.name"
+              placeholder="web"
+              class="bg-input border border-edge-strong rounded-lg px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:border-sky-500"
+            />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs text-muted">Image</span>
+            <input
+              v-model="svc.image"
+              placeholder="nginx:alpine"
+              class="bg-input border border-edge-strong rounded-lg px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:border-sky-500"
+            />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs text-muted">Restart policy</span>
+            <select
+              v-model="svc.restart"
+              class="bg-input border border-edge-strong rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:border-sky-500"
+            >
+              <option value="">none</option>
+              <option value="no">no</option>
+              <option value="always">always</option>
+              <option value="on-failure">on-failure</option>
+              <option value="unless-stopped">unless-stopped</option>
+            </select>
+          </label>
+        </div>
+        <button
+          @click="removeService(svc.id)"
+          title="Remove service"
+          class="self-end bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-medium px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+        >
+          Remove
+        </button>
+      </div>
+
+      <!-- Ports -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-muted">Ports (host : container)</span>
+          <button
+            @click="svc.ports.push({ host: '', container: '' })"
+            class="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+          >
+            + Add port
+          </button>
+        </div>
+        <div v-for="(port, idx) in svc.ports" :key="idx" class="flex items-center gap-2">
+          <input
+            v-model="port.host"
+            placeholder="8080"
+            :class="
+              duplicatePorts.has(String(port.host).trim())
+                ? 'border-rose-500'
+                : 'border-edge-strong'
+            "
+            class="w-full bg-input border rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+          />
+          <span class="text-muted font-mono">:</span>
+          <input
+            v-model="port.container"
+            placeholder="80"
+            class="w-full bg-input border border-edge-strong rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+          />
+          <button
+            @click="svc.ports.splice(idx, 1)"
+            class="text-zinc-500 hover:text-rose-400 px-1.5 text-sm cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Environment -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-muted">Environment (KEY = VALUE)</span>
+          <button
+            @click="svc.environment.push({ key: '', value: '' })"
+            class="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+          >
+            + Add env
+          </button>
+        </div>
+        <div v-for="(env, idx) in svc.environment" :key="idx" class="flex items-center gap-2">
+          <input
+            v-model="env.key"
+            placeholder="NODE_ENV"
+            class="w-full bg-input border border-edge-strong rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+          />
+          <span class="text-muted font-mono">=</span>
+          <input
+            v-model="env.value"
+            placeholder="production"
+            class="w-full bg-input border border-edge-strong rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+          />
+          <button
+            @click="svc.environment.splice(idx, 1)"
+            class="text-zinc-500 hover:text-rose-400 px-1.5 text-sm cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Volumes -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-muted">Volumes (host : container)</span>
+          <button
+            @click="svc.volumes.push({ host: '', container: '' })"
+            class="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+          >
+            + Add volume
+          </button>
+        </div>
+        <div v-for="(vol, idx) in svc.volumes" :key="idx" class="flex items-center gap-2">
+          <input
+            v-model="vol.host"
+            placeholder="./data"
+            class="w-full bg-input border border-edge-strong rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+          />
+          <span class="text-muted font-mono">:</span>
+          <input
+            v-model="vol.container"
+            placeholder="/app/data"
+            class="w-full bg-input border border-edge-strong rounded-lg px-2.5 py-1 text-sm font-mono focus:outline-none focus:border-sky-500"
+          />
+          <button
+            @click="svc.volumes.splice(idx, 1)"
+            class="text-zinc-500 hover:text-rose-400 px-1.5 text-sm cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Depends On -->
+      <div v-if="services.length > 1" class="flex flex-col gap-1.5">
+        <span class="text-xs font-medium text-muted">Depends on</span>
+        <div class="flex flex-wrap gap-2">
+          <button
+            v-for="other in services.filter((s) => s.id !== svc.id)"
+            :key="other.id"
+            @click="toggleDepend(svc, other.id)"
+            :class="
+              svc.dependsOn.includes(other.id)
+                ? 'bg-sky-500/20 border-sky-400 text-sky-300'
+                : 'bg-input border-edge-strong text-muted hover:text-ink'
+            "
+            class="border text-xs font-mono px-2.5 py-1 rounded-lg transition cursor-pointer"
+          >
+            {{ other.name.trim() || 'service' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
