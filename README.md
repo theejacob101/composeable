@@ -19,7 +19,7 @@ Pick from 50+ ready-made presets, tweak ports, volumes and variables, and export
 
 ---
 
-## ✨ Features
+## Features
 
 - **50+ presets** for popular self-hosted apps: Jellyfin, Plex, Immich, Pi-hole, Home Assistant, Vaultwarden, the *arr apps and more
 - **Visual editor** for image, restart policy, command, ports, environment variables, volumes and `depends_on`
@@ -30,7 +30,7 @@ Pick from 50+ ready-made presets, tweak ports, volumes and variables, and export
 
 ---
 
-## 🧩 How it works
+# How it works
 
 ### 1. Choose your containers
 
@@ -62,13 +62,13 @@ docker compose up -d
 
 ---
 
-## 🚀 Use it
+## Use it
 
 ### Online
 
 Open [**composeable.jacobevans.us**](https://composeable.jacobevans.us). Nothing to install.
 
-### 🐳 Self-host with Docker
+### Self-host with Docker
 
 Save this as `compose.yaml`:
 
@@ -92,7 +92,7 @@ and open `http://localhost:8080`. Images are built for both `amd64` and `arm64`,
 
 ---
 
-## 🛠️ Run it locally
+## Run it locally
 
 You need [Node.js](https://nodejs.org/) 22.18+ or 24.12+.
 
@@ -105,7 +105,7 @@ npm run dev
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 New presets are the easiest way to help. Each one is a single YAML file in [`src/presets/`](src/presets), and the [contributing guide](CONTRIBUTING.md) walks you through it step by step.
 
