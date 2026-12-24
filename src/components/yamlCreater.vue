@@ -94,7 +94,7 @@ function toggleDepend(svc, otherId) {
   }
 }
 
-const reloadPage = () => {
+const clearCompose = () => {
   localStorage.removeItem('composeable-services')
   window.location.reload()
 }
@@ -128,7 +128,7 @@ const reloadPage = () => {
           Browse more…
         </button>
         <button
-          @click="reloadPage"
+          @click="clearCompose"
           class="self-end bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-medium px-2.5 py-1.5 rounded-lg transition cursor-pointer"
         >
           Reset
