@@ -159,7 +159,7 @@ const reloadPage = () => {
             <input
               v-model="svc.name"
               placeholder="web"
-              class="bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
+              class="bg-zinc-800/90 border border-zinc-700 rounded-lg h-9 px-2.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
             />
           </label>
           <label class="flex flex-col gap-1">
@@ -167,14 +167,14 @@ const reloadPage = () => {
             <input
               v-model="svc.image"
               placeholder="nginx:alpine"
-              class="bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
+              class="bg-zinc-800/90 border border-zinc-700 rounded-lg h-9 px-2.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
             />
           </label>
           <label class="flex flex-col gap-1">
             <span class="text-xs text-zinc-400">Restart policy</span>
             <select
               v-model="svc.restart"
-              class="bg-zinc-800/90 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
+              class="bg-zinc-800/90 border border-zinc-700 rounded-lg h-9 px-2 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
             >
               <option value="">none</option>
               <option value="no">no</option>
@@ -187,7 +187,7 @@ const reloadPage = () => {
         <button
           @click="removeService(svc.id)"
           title="Remove service"
-          class="self-end bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-medium px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+          class="self-end bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-medium h-9 px-2.5 rounded-lg transition cursor-pointer"
         >
           Remove
         </button>
