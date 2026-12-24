@@ -15,11 +15,17 @@ const { services } = useCompose()
         <p class="text-xs text-zinc-400">Visually configure your Docker Containers.</p>
       </div>
     </div>
-
-    <span
-      class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300"
-    >
-      {{ services.length }} {{ services.length === 1 ? 'service' : 'services' }}
+    <span>
+      <span
+        class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 mr-2"
+      >
+        {{ services.length }} {{ services.length === 1 ? 'service' : 'services' }}
+      </span>
+      <a
+        href="https://github.com/theejacob101/composeable"
+        class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-sky-500/10 hover:bg-sky-300/10 duration-200 border border-sky-500/30 text-sky-300"
+        >Repo <span class="pi pi-external-link" />
+      </a>
     </span>
   </header>
 </template>
