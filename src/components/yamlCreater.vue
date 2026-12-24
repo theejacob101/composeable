@@ -81,8 +81,10 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 
 const browseOpen = ref(false)
 
-const CUSTOM_STYLE = 'bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold shadow-sm shadow-sky-500/20'
-const PRESET_STYLE = 'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-medium'
+const CUSTOM_STYLE =
+  'bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold shadow-sm shadow-sky-500/20'
+const PRESET_STYLE =
+  'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-medium'
 
 function toggleDepend(svc, otherId) {
   if (svc.dependsOn.includes(otherId)) {
@@ -90,6 +92,10 @@ function toggleDepend(svc, otherId) {
   } else {
     svc.dependsOn.push(otherId)
   }
+}
+
+const reloadPage = () => {
+  window.location.reload()
 }
 </script>
 
@@ -119,6 +125,12 @@ function toggleDepend(svc, otherId) {
           class="bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap"
         >
           Browse more…
+        </button>
+        <button
+          @click="reloadPage"
+          class="self-end bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-medium px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+        >
+          Reset
         </button>
       </div>
     </div>
@@ -206,9 +218,7 @@ function toggleDepend(svc, otherId) {
             v-model="port.host"
             placeholder="8080"
             :class="
-              duplicatePorts.has(String(port.host).trim())
-                ? 'border-rose-500'
-                : 'border-zinc-700'
+              duplicatePorts.has(String(port.host).trim()) ? 'border-rose-500' : 'border-zinc-700'
             "
             class="w-full bg-zinc-800/90 border rounded-lg px-2.5 py-1 text-sm font-mono text-zinc-100 focus:outline-none focus:border-zinc-500"
           />
