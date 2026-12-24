@@ -116,7 +116,7 @@ function downloadYaml() {
         </button>
       </div>
     </div>
-    <div class="p-4 overflow-x-auto font-mono text-sm leading-6">
+    <div class="p-4 overflow-auto max-h-[calc(100vh-10rem)] font-mono text-sm leading-6 [scrollbar-width:thin] [scrollbar-color:#3f3f46_transparent]">
       <div
         v-for="(tokens, i) in highlightedLines"
         :key="i"
