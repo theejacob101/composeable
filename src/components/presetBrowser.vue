@@ -30,6 +30,28 @@ const category = ref('All')
 const entries = Object.entries(MORE_PRESETS)
 const categories = ['All', ...new Set(entries.map(([, p]) => p.category))]
 
+const SORT_MODES = [
+  { key: 'default', label: 'Default' },
+  { key: 'az', label: 'A → Z' },
+  { key: 'za', label: 'Z → A' },
+  { key: 'category', label: 'Category' },
+]
+const sortIndex = ref(0)
+const sortMode = computed(() => SORT_MODES[sortIndex.value])
+function cycleSort() {
+  sortIndex.value = (sortIndex.value + 1) % SORT_MODES.length
+}
+
+const sorted = computed(() => {
+  const list = [...filtered.value]
+  const byLabel = (a, b) => a[1].label.localeCompare(b[1].label)
+  if (sortMode.value.key === 'az') list.sort(byLabel)
+  else if (sortMode.value.key === 'za') list.sort((a, b) => byLabel(b, a))
+  else if (sortMode.value.key === 'category')
+    list.sort((a, b) => a[1].category.localeCompare(b[1].category) || byLabel(a, b))
+  return list
+})
+
 const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
   return entries.filter(([, p]) => {
@@ -81,12 +103,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </div>
 
         <div class="px-4 pt-3 flex flex-col gap-3">
-          <input
-            v-model="search"
-            placeholder="Search by name or image..."
-            autofocus
-            class="w-full bg-zinc-800/90 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
-          />
+          <div class="flex items-center gap-2">
+  <input
+              v-model="search"
+              placeholder="Search by name or image..."
+              autofocus
+              class="flex-1 min-w-0 bg-zinc-800/90 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
+            />
+            <button
+              @click="cycleSort"
+              title="Change sort order"
+              class="shrink-0 whitespace-nowrap bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer"
+            >
+              Sort: {{ sortMode.label }}
+            </button>
+          </div>
           <div class="flex flex-wrap gap-1.5">
             <button
               v-for="c in categories"
@@ -106,7 +137,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
         <div class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button
-            v-for="[key, p] in filtered"
+            v-for="[key, p] in sorted"
             :key="key"
             @click="pick(key)"
             :class="colorFor(p.category).bar"
