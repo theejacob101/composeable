@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { PRESETS, MORE_PRESETS, useCompose } from '../composables/useCompose'
+import { PRESETS, MORE_PRESETS, useCompose, STORAGE_KEY } from '../composables/useCompose'
 import PresetBrowser from './presetBrowser.vue'
 
 const { services, duplicatePorts, addService, removeService } = useCompose()
@@ -95,7 +95,7 @@ function toggleDepend(svc, otherId) {
 }
 
 const clearCompose = () => {
-  localStorage.removeItem('composeable-services')
+  localStorage.removeItem(STORAGE_KEY)
   window.location.reload()
 }
 </script>

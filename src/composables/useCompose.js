@@ -103,7 +103,7 @@ const services = ref([
   },
 ])
 
-const STORAGE_KEY = 'composeable-services'
+export const STORAGE_KEY = 'composeable-services'
 
 const saved = localStorage.getItem(STORAGE_KEY)
 if (saved) {
