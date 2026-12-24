@@ -55,6 +55,22 @@ async function fitRow() {
   fitting = false
 }
 
+// Clicking a quick-add preset adds it, slides the rest over, and adds a new random one at the end
+async function quickAdd(key) {
+  addService(key)
+  if (key === 'custom') return
+  const index = picks.value.findIndex(([k]) => k === key)
+  if (index < 0) return
+  const shown = new Set(picks.value.map(([k]) => k))
+  const candidates = shuffled(pool.filter(([k]) => !shown.has(k)))
+  for (const candidate of candidates.slice(0, 20)) {
+    picks.value = [...picks.value.filter((_, i) => i !== index), candidate]
+    await nextTick()
+    if (!rowWraps()) return
+  }
+  fitRow()
+}
+
 let resizeObserver
 onMounted(() => {
   fitRow()
@@ -92,7 +108,7 @@ function toggleDepend(svc, otherId) {
         <button
           v-for="[key, preset] in presetEntries"
           :key="key"
-          @click="addService(key)"
+          @click="quickAdd(key)"
           :class="key === 'custom' ? CUSTOM_STYLE : PRESET_STYLE"
           class="text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap"
         >
