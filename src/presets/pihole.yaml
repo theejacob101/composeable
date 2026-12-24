@@ -1,0 +1,20 @@
+# Pi-hole
+label: "Pi-hole"
+category: "Networking"
+description: "Network-wide ad blocking DNS"
+name: pihole
+
+service:
+  image: pihole/pihole:latest
+  restart: unless-stopped
+  ports:
+    - "53:53/tcp"
+    - "53:53/udp"
+    - "80:80"
+    - "443:443"
+  environment:
+    TZ: "America/New_York"
+    FTLCONF_webserver_api_password: "changeme"
+    FTLCONF_dns_listeningMode: "ALL"
+  volumes:
+    - "./pihole:/etc/pihole"

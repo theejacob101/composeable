@@ -1,0 +1,11 @@
+# Adminer
+label: "Adminer"
+category: "Tools"
+description: "Web UI for managing databases"
+name: adminer
+
+service:
+  image: adminer:latest
+  restart: unless-stopped
+  ports:
+    - "8080:8080"

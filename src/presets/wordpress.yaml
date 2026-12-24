@@ -1,0 +1,18 @@
+# WordPress
+label: "WordPress"
+category: "Apps"
+description: "Blog and website CMS (pair with MySQL)"
+name: wordpress
+
+service:
+  image: wordpress:latest
+  restart: unless-stopped
+  ports:
+    - "8080:80"
+  environment:
+    WORDPRESS_DB_HOST: "mysql"
+    WORDPRESS_DB_USER: "wordpress"
+    WORDPRESS_DB_PASSWORD: "changeme"
+    WORDPRESS_DB_NAME: "app"
+  volumes:
+    - "./wordpress:/var/www/html"

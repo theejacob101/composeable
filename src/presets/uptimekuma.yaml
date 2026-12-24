@@ -1,0 +1,13 @@
+# Uptime Kuma
+label: "Uptime Kuma"
+category: "Monitoring"
+description: "Uptime and status page monitor"
+name: uptime-kuma
+
+service:
+  image: louislam/uptime-kuma:2
+  restart: unless-stopped
+  ports:
+    - "3001:3001"
+  volumes:
+    - "./uptime-kuma:/app/data"

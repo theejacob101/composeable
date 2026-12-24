@@ -1,0 +1,16 @@
+# Immich DB
+label: "Immich DB"
+description: "Postgres with vector search for Immich"
+hidden: true
+name: immich-db
+
+service:
+  image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+  restart: unless-stopped
+  environment:
+    POSTGRES_USER: "postgres"
+    POSTGRES_PASSWORD: "changeme"
+    POSTGRES_DB: "immich"
+    POSTGRES_INITDB_ARGS: "--data-checksums"
+  volumes:
+    - "./immich/postgres:/var/lib/postgresql/data"

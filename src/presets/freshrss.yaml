@@ -1,0 +1,16 @@
+# FreshRSS
+label: "FreshRSS"
+category: "Apps"
+description: "RSS feed reader"
+name: freshrss
+
+service:
+  image: freshrss/freshrss:latest
+  restart: unless-stopped
+  ports:
+    - "8080:80"
+  environment:
+    TZ: "America/New_York"
+    CRON_MIN: "2,32"
+  volumes:
+    - "./freshrss/data:/var/www/FreshRSS/data"

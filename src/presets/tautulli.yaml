@@ -1,0 +1,17 @@
+# Tautulli
+label: "Tautulli"
+category: "Media"
+description: "Plex monitoring and stats"
+name: tautulli
+
+service:
+  image: lscr.io/linuxserver/tautulli:latest
+  restart: unless-stopped
+  ports:
+    - "8181:8181"
+  environment:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: "America/New_York"
+  volumes:
+    - "./tautulli/config:/config"

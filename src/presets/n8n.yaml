@@ -1,0 +1,17 @@
+# n8n
+label: "n8n"
+category: "Apps"
+description: "Workflow automation"
+name: n8n
+
+service:
+  image: n8nio/n8n:latest
+  restart: unless-stopped
+  ports:
+    - "5678:5678"
+  environment:
+    GENERIC_TIMEZONE: "America/New_York"
+    TZ: "America/New_York"
+    N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+  volumes:
+    - "./n8n:/home/node/.n8n"

@@ -1,0 +1,16 @@
+# MariaDB
+label: "MariaDB"
+category: "Databases"
+description: "Drop-in MySQL replacement"
+name: mariadb
+
+service:
+  image: mariadb:12.3
+  restart: unless-stopped
+  ports:
+    - "3306:3306"
+  environment:
+    MARIADB_ROOT_PASSWORD: "changeme"
+    MARIADB_DATABASE: "app"
+  volumes:
+    - "./mariadbdata:/var/lib/mysql"

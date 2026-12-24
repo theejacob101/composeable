@@ -1,0 +1,18 @@
+# Code-server
+label: "Code-server"
+category: "Tools"
+description: "VS Code in the browser"
+name: code-server
+
+service:
+  image: lscr.io/linuxserver/code-server:latest
+  restart: unless-stopped
+  ports:
+    - "8443:8443"
+  environment:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: "America/New_York"
+    PASSWORD: "changeme"
+  volumes:
+    - "./code-server/config:/config"
