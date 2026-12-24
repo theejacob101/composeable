@@ -8,7 +8,7 @@
 <hr />
 <br />
 
-Use one of the 50+ container's presets to configure and get your homelab set in a flash.
+Use one of the 50+ container's presets to configure and get your homelab set up in a flash.
 <br />
 ### Features 
 
