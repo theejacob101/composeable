@@ -1,6 +1,5 @@
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { dump, load } from 'js-yaml'
-
 
 // The blank template behind the "+ Custom" button
 export const PRESETS = {
@@ -41,7 +40,10 @@ export function parseEnv(env) {
       return i < 0 ? { key: s, value: '' } : { key: s.slice(0, i), value: s.slice(i + 1) }
     })
   }
-  return Object.entries(env).map(([key, value]) => ({ key, value: value == null ? '' : String(value) }))
+  return Object.entries(env).map(([key, value]) => ({
+    key,
+    value: value == null ? '' : String(value),
+  }))
 }
 
 // Turn one preset file's text into the shape the editor uses
@@ -72,9 +74,16 @@ export const MORE_PRESETS = {}
 // Helper containers that bundles (like Immich) add; not shown in the menu
 export const HIDDEN_PRESETS = {}
 
-const files = import.meta.glob('../presets/*.yaml', { query: '?raw', import: 'default', eager: true })
+const files = import.meta.glob('../presets/*.yaml', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
 for (const [path, raw] of Object.entries(files)) {
-  const key = path.split('/').pop().replace(/\.yaml$/, '')
+  const key = path
+    .split('/')
+    .pop()
+    .replace(/\.yaml$/, '')
   const { hidden, preset } = parsePreset(key, raw)
   ;(hidden ? HIDDEN_PRESETS : MORE_PRESETS)[key] = preset
 }
@@ -92,6 +101,21 @@ const services = ref([
     dependsOn: [],
   },
 ])
+
+const STORAGE_KEY = 'composeable-services'
+
+const saved = localStorage.getItem(STORAGE_KEY)
+if (saved) {
+  services.value = JSON.parse(saved)
+}
+
+watch(
+  services,
+  (newServices) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(newServices))
+  },
+  { deep: true },
+)
 
 function uniqueName(base) {
   const existing = new Set(services.value.map((s) => s.name.trim()))

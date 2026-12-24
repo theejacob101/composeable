@@ -95,6 +95,7 @@ function toggleDepend(svc, otherId) {
 }
 
 const reloadPage = () => {
+  localStorage.removeItem('composeable-services')
   window.location.reload()
 }
 </script>
