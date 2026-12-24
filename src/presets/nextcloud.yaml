@@ -1,0 +1,13 @@
+# Nextcloud
+label: "Nextcloud"
+category: "Files"
+description: "Self-hosted file sync and share"
+
+services:
+  nextcloud:
+    image: nextcloud:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - "./nextcloud:/var/www/html"

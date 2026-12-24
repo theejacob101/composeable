@@ -1,0 +1,81 @@
+name: 🐛 Bug report
+description: Something in Composeable isn't working right
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out as much as you can.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: When I add the Immich preset, the YAML preview goes blank.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we make it happen again?
+      placeholder: |
+        1. Open Composeable
+        2. Click "Browse more…"
+        3. Add Immich
+        4. See the error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are you using Composeable?
+      options:
+        - composeable.jacobevans.us
+        - Self-hosted Docker image
+        - Running locally (npm run dev)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or image tag
+      description: Only needed for the Docker image, for example `latest` or `0.1.0`.
+      placeholder: latest
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      multiple: true
+      options:
+        - Firefox
+        - Chrome
+        - Edge
+        - Safari
+        - Other
+
+  - type: textarea
+    id: yaml
+    attributes:
+      label: Compose output or console errors
+      description: Paste the generated YAML or any errors from the browser console (F12). Remove any real passwords first.
+      render: yaml
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here if they help explain the problem.

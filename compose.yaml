@@ -1,0 +1,7 @@
+services:
+  composeable:
+    image: ghcr.io/theejacob101/composeable:latest
+    container_name: composeable
+    restart: unless-stopped
+    ports:
+      - 8080:80

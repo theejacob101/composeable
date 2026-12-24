@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Contributing guide
+    url: https://github.com/theejacob101/composeable/blob/main/CONTRIBUTING.md
+    about: Learn how to add a preset or contribute code yourself.
+  - name: 🌐 Try Composeable online
+    url: https://composeable.jacobevans.us
+    about: Use the hosted version, no install needed.

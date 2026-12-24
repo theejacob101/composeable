@@ -1,0 +1,16 @@
+# Fabricator
+label: "Fabricator"
+category: "Games"
+description: "Self-hosted web dashboard for managing Minecraft servers."
+
+services:
+  fabricator:
+    image: ghcr.io/philderks/fabricator:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      FLASK_ENV: "production"
+      PLAYIT_ENABLED: "true"
+    volumes:
+      - "./fabricator:/data"

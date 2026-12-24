@@ -1,0 +1,18 @@
+# MySQL
+label: "MySQL"
+category: "Databases"
+description: "Popular relational SQL database"
+
+services:
+  mysql:
+    image: mysql:9
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "changeme"
+      MYSQL_DATABASE: "app"
+      MYSQL_USER: "wordpress"
+      MYSQL_PASSWORD: "changeme"
+    volumes:
+      - "./mysqldata:/var/lib/mysql"

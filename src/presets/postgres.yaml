@@ -1,0 +1,17 @@
+# Postgres
+label: "Postgres"
+category: "Databases"
+description: "Relational SQL database"
+
+services:
+  db:
+    image: postgres:19-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "changeme"
+      POSTGRES_DB: "app"
+    volumes:
+      - "./pgdata:/var/lib/postgresql"

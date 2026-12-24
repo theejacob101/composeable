@@ -1,5 +1,5 @@
 {
-  "name": "docker-compose-builder",
+  "name": "composeable",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,6 +13,10 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "js-yaml": "^5.6.1",
+    "primeicons": "^8.1.0",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.47",
     "vue-router": "^5.6.1"
   },

@@ -1,0 +1,16 @@
+# Jellyfin
+label: "Jellyfin"
+category: "Media"
+description: "Free media streaming server"
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    restart: unless-stopped
+    ports:
+      - "8096:8096/tcp"
+      - "7359:7359/udp"
+    volumes:
+      - "./jellyfin/config:/config"
+      - "./jellyfin/cache:/cache"
+      - "./media:/media"

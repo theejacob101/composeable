@@ -1,0 +1,59 @@
+name: 💡 Feature request
+description: Suggest an idea or improvement for Composeable
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea? We'd love to hear it. For a new container preset, use the **Preset request** form instead.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What are you trying to do that's hard or impossible right now?
+      placeholder: I already have a docker-compose.yml and want to edit it in Composeable instead of starting over.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the feature you'd like
+      placeholder: An "Import" button where I can paste or drop in a compose file.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Other ways you've tried to solve it, if any.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Composeable is this about?
+      options:
+        - Service editor
+        - Presets / Browse menu
+        - YAML preview and export
+        - Docker image / self-hosting
+        - Something else
+
+  - type: dropdown
+    id: help
+    attributes:
+      label: Who will build this?
+      options:
+        - I'll build this myself
+        - I'd like someone else to build this
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Mockups, screenshots or links to similar tools.

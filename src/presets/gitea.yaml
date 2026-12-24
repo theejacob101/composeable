@@ -1,0 +1,17 @@
+# Gitea
+label: "Gitea"
+category: "Tools"
+description: "Self-hosted Git service"
+
+services:
+  gitea:
+    image: docker.gitea.com/gitea:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "222:22"
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+    volumes:
+      - "./gitea:/data"

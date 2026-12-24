@@ -1,11 +1,16 @@
-<script setup></script>
+<script setup>
+import Header from './components/header.vue'
+import YamlViewer from './components/yamlViewer.vue'
+import YamlCreater from './components/yamlCreater.vue'
+import { useCompose } from './composables/useCompose'
+
+const { yamlOutput } = useCompose()
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <Header />
+  <div class="flex flex-col lg:flex-row gap-4 items-start">
+    <YamlCreater class="flex-1 w-full" />
+    <YamlViewer class="flex-1 w-full lg:sticky lg:top-4" :yaml="yamlOutput" />
+  </div>
 </template>
-
-<style scoped></style>

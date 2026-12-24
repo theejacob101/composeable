@@ -1,0 +1,19 @@
+# Scribble.rs
+label: 'Scribble.rs'
+category: 'Games'
+description: 'Scribble.rs is an alternative to the web-based drawing game skribbl.io.'
+
+services:
+  scribble.rs:
+    image: biosmarcel/scribble.rs:latest
+    container_name: scribblers
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
+    environment:
+      - PORT=8080
+      - NETWORK_ADDRESS=0.0.0.0
+      - ROOT_PATH=/
+      - CORS_ALLOWED_ORIGINS=*
+      - LOBBY_CLEANUP_INTERVAL=90s
+      - LOBBY_CLEANUP_PLAYER_INACTIVITY_THRESHOLD=75s

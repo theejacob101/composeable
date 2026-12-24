@@ -1,0 +1,11 @@
+# Composeable
+label: "Composeable"
+category: "Tools"
+description: "This app! Visually configure your Docker Containers"
+
+services:
+  composeable:
+    image: ghcr.io/theejacob101/composeable:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"

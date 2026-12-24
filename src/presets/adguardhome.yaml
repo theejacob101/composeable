@@ -1,0 +1,16 @@
+# AdGuard Home
+label: "AdGuard Home"
+category: "Networking"
+description: "Network-wide ad blocking DNS"
+
+services:
+  adguardhome:
+    image: adguard/adguardhome:latest
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "3000:3000/tcp"
+    volumes:
+      - "./adguard/work:/opt/adguardhome/work"
+      - "./adguard/conf:/opt/adguardhome/conf"

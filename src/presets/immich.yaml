@@ -1,0 +1,22 @@
+# Immich
+label: "Immich"
+category: "Media"
+description: "Photo backup (adds its ML, database and Valkey containers)"
+includes: [immichml, immichdb, valkey]
+
+services:
+  immich:
+    image: ghcr.io/immich-app/immich-server:release
+    restart: unless-stopped
+    ports:
+      - "2283:2283"
+    environment:
+      DB_HOSTNAME: "immich-db"
+      DB_USERNAME: "postgres"
+      DB_PASSWORD: "changeme"
+      DB_DATABASE_NAME: "immich"
+      REDIS_HOSTNAME: "valkey"
+      TZ: "America/New_York"
+    volumes:
+      - "./immich/library:/data"
+      - "./immich/cache:/cache"

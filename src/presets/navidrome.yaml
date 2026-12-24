@@ -1,0 +1,14 @@
+# Navidrome
+label: "Navidrome"
+category: "Media"
+description: "Music streaming server"
+
+services:
+  navidrome:
+    image: navidrome/navidrome:latest
+    restart: unless-stopped
+    ports:
+      - "4533:4533"
+    volumes:
+      - "./navidrome/data:/data"
+      - "./music:/music"

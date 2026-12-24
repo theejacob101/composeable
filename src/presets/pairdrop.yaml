@@ -1,0 +1,16 @@
+# PairDrop (Snapdrop)
+label: "PairDrop (Snapdrop)"
+category: "Communication"
+description: "Local file sharing in the browser"
+
+services:
+  pairdrop:
+    image: lscr.io/linuxserver/pairdrop:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "America/New_York"
+      WS_FALLBACK: "false"

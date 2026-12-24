@@ -1,0 +1,11 @@
+# Valkey
+label: "Valkey"
+category: "Databases"
+description: "Redis-compatible cache (Immich, Paperless)"
+
+services:
+  valkey:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    volumes:
+      - "./valkey:/data"

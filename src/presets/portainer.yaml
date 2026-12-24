@@ -1,0 +1,15 @@
+# Portainer
+label: "Portainer"
+category: "Tools"
+description: "Web UI for managing Docker"
+
+services:
+  portainer:
+    image: portainer/portainer-ce:lts
+    restart: unless-stopped
+    ports:
+      - "9443:9443"
+      - "8000:8000"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./portainer:/data"

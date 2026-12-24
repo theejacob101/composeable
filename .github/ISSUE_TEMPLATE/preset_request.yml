@@ -1,0 +1,71 @@
+name: 📦 Preset request
+description: Ask for a new container preset, or report a wrong one
+title: "[Preset]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Presets come from each app's **official** Docker setup, so a link to the official docs helps a lot.
+        Want to add it yourself? See the [contributing guide](https://github.com/theejacob101/composeable/blob/main/CONTRIBUTING.md#adding-a-preset).
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Request type
+      options:
+        - New preset
+        - Fix an existing preset
+    validations:
+      required: true
+
+  - type: input
+    id: app
+    attributes:
+      label: App name
+      placeholder: Jellyfin
+    validations:
+      required: true
+
+  - type: input
+    id: image
+    attributes:
+      label: Official Docker image
+      placeholder: jellyfin/jellyfin:latest
+    validations:
+      required: true
+
+  - type: input
+    id: docs
+    attributes:
+      label: Link to the official Docker docs or compose example
+      placeholder: https://jellyfin.org/docs/general/installation/container/
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Suggested category
+      options:
+        - AI
+        - Apps
+        - Communication
+        - Databases
+        - Downloads
+        - Files
+        - Games
+        - Home automation
+        - Media
+        - Monitoring
+        - Networking
+        - Security
+        - Tools
+        - Web servers
+        - New category
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a fix, say what's wrong (port, env var, volume path, image). For a new preset, mention anything special it needs.

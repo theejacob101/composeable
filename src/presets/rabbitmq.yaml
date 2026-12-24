@@ -1,0 +1,17 @@
+# RabbitMQ
+label: "RabbitMQ"
+category: "Communication"
+description: "Message broker with a management UI"
+
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: "admin"
+      RABBITMQ_DEFAULT_PASS: "changeme"
+    volumes:
+      - "./rabbitmq:/var/lib/rabbitmq"

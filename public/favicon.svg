@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#18181b"/>
+  <g fill="#ff8a00">
+    <!-- crane: mast, arm, cable -->
+    <rect x="7" y="6" width="4" height="34" rx="1"/>
+    <rect x="7" y="6" width="38" height="4" rx="1"/>
+    <rect x="41.5" y="10" width="2" height="4"/>
+    <!-- box being lowered -->
+    <rect x="38" y="14" width="9" height="9" rx="1.2"/>
+    <!-- middle -->
+    <rect x="16" y="29" width="9" height="9" rx="1.2"/>
+    <rect x="27" y="29" width="9" height="9" rx="1.2"/>
+    <rect x="38" y="29" width="9" height="9" rx="1.2"/>
+    <!-- bottom -->
+    <rect x="5" y="40" width="9" height="9" rx="1.2"/>
+    <rect x="16" y="40" width="9" height="9" rx="1.2"/>
+    <rect x="27" y="40" width="9" height="9" rx="1.2"/>
+    <rect x="38" y="40" width="9" height="9" rx="1.2"/>
+    <rect x="49" y="40" width="9" height="9" rx="1.2"/>
+    <!-- base -->
+    <rect x="5" y="52" width="53" height="4" rx="2"/>
+  </g>
+</svg>
