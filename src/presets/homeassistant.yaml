@@ -2,14 +2,14 @@
 label: "Home Assistant"
 category: "Home automation"
 description: "Home automation hub"
-name: homeassistant
 
-service:
-  image: ghcr.io/home-assistant/home-assistant:stable
-  restart: unless-stopped
-  ports:
-    - "8123:8123"
-  environment:
-    TZ: "America/New_York"
-  volumes:
-    - "./homeassistant:/config"
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    environment:
+      TZ: "America/New_York"
+    volumes:
+      - "./homeassistant:/config"

@@ -2,15 +2,15 @@
 label: "Audiobookshelf"
 category: "Media"
 description: "Audiobook and podcast server"
-name: audiobookshelf
 
-service:
-  image: ghcr.io/advplyr/audiobookshelf:latest
-  restart: unless-stopped
-  ports:
-    - "13378:80"
-  volumes:
-    - "./audiobookshelf/audiobooks:/audiobooks"
-    - "./audiobookshelf/podcasts:/podcasts"
-    - "./audiobookshelf/metadata:/metadata"
-    - "./audiobookshelf/config:/config"
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    restart: unless-stopped
+    ports:
+      - "13378:80"
+    volumes:
+      - "./audiobookshelf/audiobooks:/audiobooks"
+      - "./audiobookshelf/podcasts:/podcasts"
+      - "./audiobookshelf/metadata:/metadata"
+      - "./audiobookshelf/config:/config"

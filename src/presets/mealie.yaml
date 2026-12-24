@@ -2,17 +2,17 @@
 label: "Mealie"
 category: "Apps"
 description: "Recipe manager and meal planner"
-name: mealie
 
-service:
-  image: ghcr.io/mealie-recipes/mealie:latest
-  restart: unless-stopped
-  ports:
-    - "9925:9000"
-  environment:
-    ALLOW_SIGNUP: "false"
-    PUID: "1000"
-    PGID: "1000"
-    TZ: "America/New_York"
-  volumes:
-    - "./mealie/data:/app/data"
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:latest
+    restart: unless-stopped
+    ports:
+      - "9925:9000"
+    environment:
+      ALLOW_SIGNUP: "false"
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "America/New_York"
+    volumes:
+      - "./mealie/data:/app/data"

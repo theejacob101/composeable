@@ -2,19 +2,19 @@
 label: "Paperless-ngx"
 category: "Files"
 description: "Document archive (add Valkey too)"
-name: paperless
 
-service:
-  image: ghcr.io/paperless-ngx/paperless-ngx:latest
-  restart: unless-stopped
-  ports:
-    - "8000:8000"
-  environment:
-    PAPERLESS_REDIS: "redis://valkey:6379"
-    PAPERLESS_DBENGINE: "sqlite"
-    PAPERLESS_TIME_ZONE: "America/New_York"
-  volumes:
-    - "./paperless/data:/usr/src/paperless/data"
-    - "./paperless/media:/usr/src/paperless/media"
-    - "./paperless/export:/usr/src/paperless/export"
-    - "./paperless/consume:/usr/src/paperless/consume"
+services:
+  paperless:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PAPERLESS_REDIS: "redis://valkey:6379"
+      PAPERLESS_DBENGINE: "sqlite"
+      PAPERLESS_TIME_ZONE: "America/New_York"
+    volumes:
+      - "./paperless/data:/usr/src/paperless/data"
+      - "./paperless/media:/usr/src/paperless/media"
+      - "./paperless/export:/usr/src/paperless/export"
+      - "./paperless/consume:/usr/src/paperless/consume"

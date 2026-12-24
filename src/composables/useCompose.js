@@ -49,7 +49,8 @@ export function parseEnv(env) {
 // Turn one preset file's text into the shape the editor uses
 export function parsePreset(key, raw) {
   const doc = load(raw) || {}
-  const svc = doc.service || {}
+  // Each file is a normal compose file: services -> one service
+  const [name, svc] = Object.entries(doc.services || {})[0] || [key, {}]
   return {
     hidden: !!doc.hidden,
     preset: {
@@ -57,7 +58,7 @@ export function parsePreset(key, raw) {
       category: doc.category || 'Other',
       description: doc.description || '',
       ...(doc.includes?.length ? { includes: doc.includes } : {}),
-      name: doc.name || key,
+      name: name || key,
       image: svc.image || '',
       restart: svc.restart || '',
       command: svc.command || '',

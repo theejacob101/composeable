@@ -2,18 +2,18 @@
 label: "Syncthing"
 category: "Files"
 description: "Peer-to-peer file sync"
-name: syncthing
 
-service:
-  image: syncthing/syncthing:latest
-  restart: unless-stopped
-  ports:
-    - "8384:8384"
-    - "22000:22000/tcp"
-    - "22000:22000/udp"
-    - "21027:21027/udp"
-  environment:
-    PUID: "1000"
-    PGID: "1000"
-  volumes:
-    - "./syncthing:/var/syncthing"
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    restart: unless-stopped
+    ports:
+      - "8384:8384"
+      - "22000:22000/tcp"
+      - "22000:22000/udp"
+      - "21027:21027/udp"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - "./syncthing:/var/syncthing"

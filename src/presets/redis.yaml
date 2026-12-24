@@ -2,12 +2,12 @@
 label: "Redis"
 category: "Databases"
 description: "In-memory cache and key-value store"
-name: redis
 
-service:
-  image: redis:8-alpine
-  restart: unless-stopped
-  ports:
-    - "6379:6379"
-  volumes:
-    - "./redisdata:/data"
+services:
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - "./redisdata:/data"

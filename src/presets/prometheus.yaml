@@ -2,13 +2,13 @@
 label: "Prometheus"
 category: "Monitoring"
 description: "Metrics collection"
-name: prometheus
 
-service:
-  image: prom/prometheus:latest
-  restart: unless-stopped
-  ports:
-    - "9090:9090"
-  volumes:
-    - "./prometheus.yml:/etc/prometheus/prometheus.yml"
-    - "./prometheus-data:/prometheus"
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - "./prometheus.yml:/etc/prometheus/prometheus.yml"
+      - "./prometheus-data:/prometheus"

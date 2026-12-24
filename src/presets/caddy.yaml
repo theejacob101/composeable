@@ -2,16 +2,16 @@
 label: "Caddy"
 category: "Web servers"
 description: "Web server with automatic HTTPS"
-name: caddy
 
-service:
-  image: caddy:2-alpine
-  restart: unless-stopped
-  ports:
-    - "80:80"
-    - "443:443"
-    - "443:443/udp"
-  volumes:
-    - "./conf:/etc/caddy"
-    - "./caddy_data:/data"
-    - "./caddy_config:/config"
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - "./conf:/etc/caddy"
+      - "./caddy_data:/data"
+      - "./caddy_config:/config"

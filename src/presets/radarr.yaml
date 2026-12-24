@@ -2,18 +2,18 @@
 label: "Radarr"
 category: "Downloads"
 description: "Movie collection manager"
-name: radarr
 
-service:
-  image: lscr.io/linuxserver/radarr:latest
-  restart: unless-stopped
-  ports:
-    - "7878:7878"
-  environment:
-    PUID: "1000"
-    PGID: "1000"
-    TZ: "America/New_York"
-  volumes:
-    - "./radarr/config:/config"
-    - "./movies:/movies"
-    - "./downloads:/downloads"
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    restart: unless-stopped
+    ports:
+      - "7878:7878"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "America/New_York"
+    volumes:
+      - "./radarr/config:/config"
+      - "./movies:/movies"
+      - "./downloads:/downloads"

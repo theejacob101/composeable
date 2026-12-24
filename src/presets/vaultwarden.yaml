@@ -2,14 +2,14 @@
 label: "Vaultwarden"
 category: "Security"
 description: "Self-hosted Bitwarden password manager"
-name: vaultwarden
 
-service:
-  image: vaultwarden/server:latest
-  restart: unless-stopped
-  ports:
-    - "8000:80"
-  environment:
-    DOMAIN: "http://localhost:8000"
-  volumes:
-    - "./vaultwarden:/data"
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    environment:
+      DOMAIN: "http://localhost:8000"
+    volumes:
+      - "./vaultwarden:/data"

@@ -2,18 +2,18 @@
 label: "Lidarr"
 category: "Downloads"
 description: "Music collection manager"
-name: lidarr
 
-service:
-  image: lscr.io/linuxserver/lidarr:latest
-  restart: unless-stopped
-  ports:
-    - "8686:8686"
-  environment:
-    PUID: "1000"
-    PGID: "1000"
-    TZ: "America/New_York"
-  volumes:
-    - "./lidarr/config:/config"
-    - "./music:/music"
-    - "./downloads:/downloads"
+services:
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:latest
+    restart: unless-stopped
+    ports:
+      - "8686:8686"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "America/New_York"
+    volumes:
+      - "./lidarr/config:/config"
+      - "./music:/music"
+      - "./downloads:/downloads"

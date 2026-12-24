@@ -2,18 +2,18 @@
 label: "Bazarr"
 category: "Downloads"
 description: "Subtitle downloader for Sonarr/Radarr"
-name: bazarr
 
-service:
-  image: lscr.io/linuxserver/bazarr:latest
-  restart: unless-stopped
-  ports:
-    - "6767:6767"
-  environment:
-    PUID: "1000"
-    PGID: "1000"
-    TZ: "America/New_York"
-  volumes:
-    - "./bazarr/config:/config"
-    - "./movies:/movies"
-    - "./tv:/tv"
+services:
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    restart: unless-stopped
+    ports:
+      - "6767:6767"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "America/New_York"
+    volumes:
+      - "./bazarr/config:/config"
+      - "./movies:/movies"
+      - "./tv:/tv"

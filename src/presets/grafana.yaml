@@ -2,12 +2,12 @@
 label: "Grafana"
 category: "Monitoring"
 description: "Dashboards and charts"
-name: grafana
 
-service:
-  image: grafana/grafana:latest
-  restart: unless-stopped
-  ports:
-    - "3000:3000"
-  volumes:
-    - "./grafana:/var/lib/grafana"
+services:
+  grafana:
+    image: grafana/grafana:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - "./grafana:/var/lib/grafana"

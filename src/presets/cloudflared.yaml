@@ -2,11 +2,11 @@
 label: "Cloudflare Tunnel"
 category: "Networking"
 description: "Expose services through a Cloudflare Tunnel"
-name: cloudflared
 
-service:
-  image: cloudflare/cloudflared:latest
-  restart: unless-stopped
-  command: "tunnel --no-autoupdate run"
-  environment:
-    TUNNEL_TOKEN: "changeme"
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: "tunnel --no-autoupdate run"
+    environment:
+      TUNNEL_TOKEN: "changeme"

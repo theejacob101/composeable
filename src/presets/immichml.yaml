@@ -2,10 +2,10 @@
 label: "Immich ML"
 description: "Immich machine learning (face/object search)"
 hidden: true
-name: immich-ml
 
-service:
-  image: ghcr.io/immich-app/immich-machine-learning:release
-  restart: unless-stopped
-  volumes:
-    - "./immich/model-cache:/cache"
+services:
+  immich-ml:
+    image: ghcr.io/immich-app/immich-machine-learning:release
+    restart: unless-stopped
+    volumes:
+      - "./immich/model-cache:/cache"

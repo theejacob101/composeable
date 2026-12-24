@@ -2,17 +2,17 @@
 label: "Nginx Proxy Manager"
 category: "Networking"
 description: "Reverse proxy with a web UI"
-name: nginx-proxy-manager
 
-service:
-  image: jc21/nginx-proxy-manager:latest
-  restart: unless-stopped
-  ports:
-    - "80:80"
-    - "81:81"
-    - "443:443"
-  environment:
-    TZ: "America/New_York"
-  volumes:
-    - "./npm/data:/data"
-    - "./npm/letsencrypt:/etc/letsencrypt"
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "81:81"
+      - "443:443"
+    environment:
+      TZ: "America/New_York"
+    volumes:
+      - "./npm/data:/data"
+      - "./npm/letsencrypt:/etc/letsencrypt"
